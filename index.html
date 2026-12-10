@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6F2EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121715" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Event Guide</title>
+<meta name="claude:search" content="A mobile event guide with three location folders: Hallway, Ballroom and Courtroom. Tap a location to see its list of events, then tap an event for its banner, time and description. Elegant ivory, forest green and brass design, like a folder of files.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#F6F2EA;--surface:#FFFFFF;--ink:#1E2B26;--muted:#66706A;--line:#E2DACB;--gold:#A9863F;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#121715;--surface:#1B2220;--ink:#F3EEE3;--muted:#A5ADA7;--line:#2C3633;--gold:#CBA960}
+}
+:root[data-theme="dark"]{--bg:#121715;--surface:#1B2220;--ink:#F3EEE3;--muted:#A5ADA7;--line:#2C3633;--gold:#CBA960}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Jost,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.0625rem;line-height:1.6;-webkit-text-size-adjust:100%}
+main{max-width:560px;margin:0 auto;padding:0 20px calc(48px + env(safe-area-inset-bottom,0px));outline:none;overflow-x:hidden}
+h1,h2,h3,p{margin:0}
+.serif{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+
+.hd{padding:36px 0 8px}
+.eyebrow{font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.hd h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:3rem;line-height:1;font-weight:600;margin-top:10px}
+.rule{width:56px;height:2px;background:var(--gold);margin:18px 0 14px}
+.hd p{color:var(--muted)}
+
+.tile{display:block;position:relative;margin-top:34px}
+.tile::before{content:"";position:absolute;top:-14px;left:0;width:92px;height:16px;background:var(--gold);border-radius:9px 9px 0 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:0 18px 18px 18px;padding:10px 10px 14px;box-shadow:0 6px 18px rgba(30,43,38,.08);transition:transform .2s ease}
+.tile:active .card{transform:scale(.98)}
+.ph{background:#000;border-radius:10px;aspect-ratio:16/9;display:flex;align-items:flex-end;padding:10px;color:#777;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
+.tl{display:flex;align-items:center;justify-content:space-between;padding:12px 8px 0}
+.tl h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:2rem;line-height:1.1;font-weight:600}
+.tl small{display:block;color:var(--muted);font-size:.9rem}
+.chev{width:22px;height:22px;flex:none;stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 14px;margin-top:32px}
+.app{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:14px 10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:0 6px 18px rgba(30,43,38,.08);transition:transform .2s ease}
+.icon{position:relative;width:100%;aspect-ratio:1;background:#000;border-radius:22%;box-shadow:0 8px 16px rgba(30,43,38,.25);transition:transform .2s ease}
+.app:active .icon{transform:scale(.92)}
+.badge{position:absolute;top:-8px;right:-8px;min-width:26px;height:26px;padding:0 7px;border-radius:13px;background:var(--ink);color:var(--bg);font-size:.85rem;font-weight:500;display:flex;align-items:center;justify-content:center;border:2px solid var(--surface)}
+.nm{font-size:1rem;font-weight:500;line-height:1.2}
+.ct{color:var(--muted);font-size:.9rem;line-height:1;margin-top:-4px}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:48px;margin-top:14px;color:var(--gold);font-weight:500}
+.back .chev{transform:rotate(180deg)}
+.ch{padding:6px 0 10px}
+.ch h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:2.6rem;line-height:1.05;font-weight:600}
+.files{display:grid;gap:12px;margin-top:14px}
+.file{display:flex;align-items:center;gap:14px;padding:14px 14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;min-height:72px;transition:transform .2s ease}
+.file:active{transform:scale(.98)}
+.file svg.doc{width:26px;height:26px;flex:none;stroke:var(--gold);fill:none;stroke-width:1.6;stroke-linejoin:round}
+.file .t{flex:1}
+.file h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.4rem;line-height:1.15;font-weight:700}
+.file span{color:var(--muted);font-size:.92rem}
+
+.banner{background:#000;border-radius:14px;aspect-ratio:16/9;margin-top:6px;display:flex;align-items:flex-end;padding:12px;color:#777;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
+.ev h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:2.5rem;line-height:1.05;font-weight:700;margin-top:22px}
+.time{display:flex;align-items:center;gap:8px;margin-top:10px;color:var(--gold);font-weight:500}
+.time svg{width:20px;height:20px;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round}
+.ev .rule{margin:20px 0 16px}
+.ev p.bio{color:var(--ink);opacity:.86;max-width:60ch}
+
+a{touch-action:manipulation}
+@media (max-width:360px){.grid{gap:20px 10px}.app{padding:12px 6px 10px}.nm{font-size:.92rem}.ct{font-size:.82rem}.hd h1{font-size:2.5rem}.ev h1{font-size:2.15rem}}
+@keyframes fwd{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+@keyframes bwd{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.view.fwd{animation:fwd .4s cubic-bezier(.2,.7,.2,1)}
+.view.bwd{animation:bwd .4s cubic-bezier(.2,.7,.2,1)}
+.stag>*{animation:up .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*80ms + 80ms)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app" tabindex="-1"></main>
+<script>
+var C=[{id:"atrium",name:"Atrium"},{id:"ballroom",name:"Ballroom"},{id:"ft-richardson-room",name:"Ft. Richardson Room"},{id:"hallway",name:"Hallway"}];
+var BIO="This is placeholder text. Describe the event here: what guests can expect, who is hosting, and anything to bring or know ahead of time. Replace this paragraph with the real description.";
+var E=[
+ {id:"registration-coffee",cat:"atrium",name:"Registration and Coffee",time:"8:00 – 9:00 AM"},
+ {id:"networking-hour",cat:"atrium",name:"Networking Hour",time:"3:00 – 4:00 PM"},
+ {id:"welcome-reception",cat:"hallway",name:"Welcome Reception",time:"9:00 – 10:00 AM"},
+ {id:"gallery-walk",cat:"hallway",name:"Gallery Walk",time:"10:30 AM – 12:00 PM"},
+ {id:"live-quartet",cat:"hallway",name:"Live Quartet",time:"1:00 – 2:00 PM"},
+ {id:"opening-keynote",cat:"ballroom",name:"Opening Keynote",time:"10:00 – 11:00 AM"},
+ {id:"champagne-luncheon",cat:"ballroom",name:"Champagne Luncheon",time:"12:00 – 1:30 PM"},
+ {id:"gala-dinner",cat:"ballroom",name:"Evening Gala Dinner",time:"6:00 – 8:00 PM"},
+ {id:"dancing",cat:"ballroom",name:"Dancing",time:"8:00 – 10:30 PM"},
+ {id:"mock-trial",cat:"ft-richardson-room",name:"Mock Trial",time:"11:00 AM – 12:30 PM"},
+ {id:"panel-discussion",cat:"ft-richardson-room",name:"Panel Discussion",time:"2:00 – 3:30 PM"},
+ {id:"closing-debate",cat:"ft-richardson-room",name:"Closing Debate",time:"4:00 – 5:00 PM"}
+];
+var CHEV='<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+var app=document.getElementById("app"),prev=-1;
+function byId(l,id){for(var i=0;i<l.length;i++)if(l[i].id===id)return l[i]}
+function inCat(c){return E.filter(function(e){return e.cat===c})}
+function home(){
+  var h='<div class="hd"><div class="eyebrow">Event Guide</div><h1>Event Name</h1><div class="rule"></div><p>Tap a location to see what’s on.</p></div><div class="grid stag">';
+  C.forEach(function(c,i){var n=inCat(c.id).length;
+    h+='<a class="app" style="--i:'+i+'" href="#'+c.id+'"><div class="icon"></div><span class="nm">'+c.name+'</span><span class="ct">'+n+(n===1?' Event':' Events')+'</span></a>'});
+  return h+'</div>';
+}
+function cat(c){
+  var h='<a class="back" href="#">'+CHEV+'All locations</a><div class="ch"><div class="eyebrow">Location</div><h1>'+c.name+'</h1><div class="rule"></div></div><div class="files stag">';
+  inCat(c.id).forEach(function(e,i){
+    h+='<a class="file" style="--i:'+i+'" href="#'+e.id+'"><svg class="doc" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg><div class="t"><h3>'+e.name+'</h3><span>'+e.time+'</span></div>'+CHEV+'</a>'});
+  return h+'</div>';
+}
+function ev(e){
+  var c=byId(C,e.cat);
+  return '<a class="back" href="#'+c.id+'">'+CHEV+c.name+'</a><div class="ev"><div class="banner">Banner image</div><h1>'+e.name+'</h1><div class="time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'+e.time+'</div><div class="rule"></div><p class="bio">'+BIO+'</p></div>';
+}
+function render(){
+  var id=(location.hash||"").replace("#",""),e=byId(E,id),c=byId(C,id);
+  var d=e?2:c?1:0,html=e?ev(e):c?cat(c):home();
+  var dir=prev<0?"":d>prev?"fwd":d<prev?"bwd":"";
+  app.innerHTML='<div class="view '+dir+'">'+html+'</div>';
+  document.title=e?e.name:c?c.name:"Event Guide";
+  prev=d;window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",render);
+var sx=0,sy=0;
+app.addEventListener("touchstart",function(t){sx=t.touches[0].clientX;sy=t.touches[0].clientY},{passive:true});
+app.addEventListener("touchend",function(t){var x=t.changedTouches[0].clientX-sx,y=Math.abs(t.changedTouches[0].clientY-sy),b=app.querySelector(".back");if(b&&x>90&&y<40)b.click()},{passive:true});
+render();
+</script>
+</body>
+</html>
