@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Event Guide</title>
-<meta name="claude:search" content="A single-page event guide listing every event under its location: Eagle Hallway, Ballroom, Ft. Richardson Room and Hallway. Bold serif location headings with simple lists beneath, in an elegant ivory, forest green and brass style.">
+<meta name="claude:search" content="A single-page event guide listing every event under its location: Atrium, Ballroom, Ft. Richardson Room and Hallway. Bold serif location headings with simple lists beneath, in an elegant ivory, forest green and brass style.">
 <meta name="theme-color" content="#F6F2EA" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121715" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=Jost:wght@400;500&display=swap">
@@ -23,6 +23,8 @@ h1,h2,p,ul{margin:0}
 .loc{margin-top:48px;animation:up .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*100ms + 100ms)}
 .loc h2{font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:clamp(2.4rem,12vw,3.3rem);line-height:1;letter-spacing:-.01em}
 .bar{height:3px;background:var(--gold);margin:16px 0 4px}
+.slot{margin-top:16px}
+ul+.slot{margin-top:40px}
 ul{list-style:none;padding:0}
 li{display:flex;align-items:baseline;gap:14px;padding:15px 0;border-bottom:1px solid var(--line);font-size:1.15rem;font-weight:500}
 li::before{content:"";flex:none;width:7px;height:7px;background:var(--gold);transform:rotate(45deg) translateY(-2px)}
@@ -32,11 +34,11 @@ li::before{content:"";flex:none;width:7px;height:7px;background:var(--gold);tran
 </head>
 <body>
 <main>
-<header class="hd"><div class="eyebrow">Event Guide</div><h1>A Night In Monaco</h1></header>
-<section class="loc" style="--i:0"><h2>Eagle Hallway</h2><div class="bar"></div><ul><li>The Scentelier Lab - Personalized Fragrance</li></ul></section>
-<section class="loc" style="--i:1"><h2>Ballroom</h2><div class="bar"></div><ul><li>Lollipop Girls</li><li>Tulani</li><li>Step and Repeat Photo Station</li><li>Casino Tables</li><li>360 Photo Booth</li><li>DJ</li><li>Mike and Jackie - Welcoming, Intra of Charities Presentation Medal of Honor</li></ul></section>
-<section class="loc" style="--i:2"><h2>Ft. Richardson Room</h2><div class="bar"></div><ul><li>Sim Cars</li><li>Magic Mirror Photo Booth</li><li>Casino Table</li></ul></section>
-<section class="loc" style="--i:3"><h2>Hallway</h2><div class="bar"></div><ul><li>The Stogi Company - Cigar Bar</li><li>Cigar Lounge - Outside Patio</li></ul></section>
+<header class="hd"><div class="eyebrow">Event Guide</div><h1>Event Name</h1></header>
+<section class="loc" style="--i:1"><h2>Grand Ballroom</h2><div class="bar"></div><div class="eyebrow slot">7:00PM - 8:00PM</div><ul><li>Reception</li><li>Lollipop Aerialists</li><li>Tulani - Harpist</li></ul><div class="eyebrow slot">7:00PM - 11:00PM</div><ul><li>Welcoming - Introduction of Charites by Michael &amp; Jackie</li><li>Blessing of Meal by Pastor Miriam Niles</li><li>Presentation of Medal of Honor by TBD</li><li>DJ - Will Gill</li><li>Casino Royale</li><li>Step and Repeat Photo Station</li><li>360 Photo Booth</li></ul></section>
+<section class="loc" style="--i:2"><h2>Ft. Richardson Room</h2><div class="bar"></div><ul><li>Mobile Racing Simulators</li><li>Magic Mirror Photo Booth</li><li>1 Casino Royale</li></ul></section>
+<section class="loc" style="--i:3"><h2>Eagle Hallway</h2><div class="bar"></div><ul><li>The Scentelier Lab - Personalized Fragrance</li><li>The Stogie Company - Cigar Bar</li><li>Cigar Lounge - Outside Patio</li></ul></section>
 </main>
 </body>
 </html>
+
