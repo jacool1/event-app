@@ -28,6 +28,7 @@ ul+.slot{margin-top:40px}
 ul{list-style:none;padding:0}
 li{display:flex;align-items:baseline;gap:14px;padding:15px 0;border-bottom:1px solid var(--line);font-size:1.15rem;font-weight:400}
 li::before{content:"";flex:none;width:7px;height:7px;background:var(--gold);transform:rotate(45deg) translateY(-2px)}
+.sub{display:block;font-style:italic;margin-top:2px;font-size:.95rem;font-weight:400;line-height:1.4;opacity:.72}
 @keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -36,8 +37,8 @@ li::before{content:"";flex:none;width:7px;height:7px;background:var(--gold);tran
 <main>
 <header class="hd"><div class="eyebrow">Event Guide</div><h1>A Night In Monaco</h1></header>
 <section class="loc" style="--i:1"><h2>Grand Ballroom</h2><div class="bar"></div><div class="eyebrow slot">7:00PM - 8:00PM</div><ul><li>Reception</li><li>Lollipop Aerialists</li><li>Tulani - Harpist</li></ul><div class="eyebrow slot">7:00PM - 11:00PM</div><ul><li>Welcoming - Introduction of Charites by Michael &amp; Jackie</li><li>Blessing of Meal by Pastor Miriam Niles</li><li>Presentation of Medal of Honor by TBD</li><li>DJ - Will Gill</li><li>Casino Royale</li><li>Step and Repeat Photo Station</li><li>360 Photo Booth</li></ul></section>
-<section class="loc" style="--i:2"><h2>Ft. Richardson Room</h2><div class="bar"></div><div class="eyebrow slot">7:00PM - 11:00PM</div><ul><ul><li>Mobile Racing Simulators</li><li>Magic Mirror Photo Booth</li><li>Casino Royale</li></ul></section>
-<section class="loc" style="--i:3"><h2>Eagle Hall</h2><div class="bar"></div><div class="eyebrow slot">7:00PM - 11:00PM</div><ul><ul><li>The Scentelier Lab - Personalized Fragrance</li><li>The Stogie Company - Cigar Bar</li><li>Cigar Lounge - Outside Patio</li><li>Premier Winner Board</li></ul></div><div class="eyebrow slot">Check throughout the event to see if you are the winner!</div></section>
+<section class="loc" style="--i:2"><h2>Ft. Richardson Room</h2><div class="bar"></div><div class="eyebrow slot">7:00PM - 11:00PM</div><ul><li>Mobile Racing Simulators</li><li>Magic Mirror Photo Booth</li><li>Casino Royale</li></ul></section>
+<section class="loc" style="--i:3"><h2>Eagle Hall</h2><div class="bar"></div><div class="eyebrow slot">7:00PM - 11:00PM</div><ul><li>The Scentelier Lab - Personalized Fragrance</li><li>The Stogie Company - Cigar Bar</li><li>Cigar Lounge - Outside Patio</li><li><div>Premier Winner Board<span class="sub">Check throughout the event to see if you are the winner!</span></div></li></ul></section>
 </main>
 </body>
 </html>
